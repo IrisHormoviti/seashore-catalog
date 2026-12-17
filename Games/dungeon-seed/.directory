@@ -1,0 +1,25 @@
+[Desktop Entry]
+Type=File
+Name=Dungeon Seed
+Comment = A cute little dungeon crawler for the Nintendo DS.
+Icon=./dungeon-seed.svg
+UID=dungeon-seed
+Path = ./dungeon_seed.nds
+LaunchAnimation=nintendo-ds
+MimeType=application/x-nintendo-ds-rom;
+
+[Topscreen]
+IconArt=./dungeon-seed-label.png
+Model=@models/nitnendo-ds-card/nintendo-ds-card.glb
+
+[Seashore]
+Type = Clam-Game
+Id = dungeon-seed
+Version = 0.1
+Author = Iris Hormoviti
+Description = A cute little dungeon crawler for the Nintendo DS.
+Size = 1 MB
+Downloads = N/A
+SourceUrl = https://codeberg.org/RaiDev/dungeon-seed/raw/branch/master/dungeon_seed.nds
+Archive = none
+Md5 = 3f05027a35096d6e87e97f82500a69c5

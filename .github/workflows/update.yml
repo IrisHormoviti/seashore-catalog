@@ -1,4 +1,4 @@
-name: Update art index
+name: Update Seashore catalog
 
 on:
   schedule:
@@ -11,8 +11,12 @@ on:
         default: false
   push:
     paths:
+      - "Games/**"
+      - "Applets/**"
       - "Portmaster/art-index.json"
       - "Portmaster/update.py"
+      - "scripts/build_index.py"
+      - "index.json"
       - ".github/workflows/update.yml"
 
 permissions:
@@ -35,7 +39,7 @@ jobs:
           key: portmaster-resolved-${{ github.run_id }}
           restore-keys: portmaster-resolved-
 
-      - name: Update index
+      - name: Update PortMaster art index
         run: |
           if [ "${{ github.event.inputs.refresh }}" = "true" ]; then
             python3 Portmaster/update.py --refresh
@@ -43,14 +47,17 @@ jobs:
             python3 Portmaster/update.py
           fi
 
+      - name: Update Clam catalog index
+        run: python3 scripts/build_index.py
+
       - name: Commit changes
         run: |
-          if git diff --quiet -- Portmaster/art-index.json; then
+          if git diff --quiet -- Portmaster/art-index.json index.json; then
             echo "No changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Portmaster/art-index.json
-          git commit -m "Update PortMaster art index"
+          git add Portmaster/art-index.json index.json
+          git commit -m "Update Seashore catalog"
           git push

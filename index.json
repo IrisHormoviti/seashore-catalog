@@ -1,0 +1,26 @@
+{
+	"schema": 1,
+	"items": [
+		{
+			"id": "dungeon-seed",
+			"category": "games",
+			"path": "Games/dungeon-seed",
+			"directory": "Games/dungeon-seed/.directory",
+			"files": [
+				".directory",
+				"dungeon-seed-label.png",
+				"dungeon-seed.svg"
+			]
+		},
+		{
+			"id": "bluesky",
+			"category": "applets",
+			"path": "Applets/bluesky",
+			"directory": "Applets/bluesky/.directory",
+			"files": [
+				".directory",
+				"bluesky.svg"
+			]
+		}
+	]
+}
