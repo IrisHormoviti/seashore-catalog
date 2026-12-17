@@ -8,6 +8,10 @@ Path = ./dungeon_seed.nds
 LaunchAnimation=nintendo-ds
 MimeType=application/x-nintendo-ds-rom;
 
+[App]
+Version = 0.1
+Author = Iris Hormoviti
+
 [Topscreen]
 IconArt=./dungeon-seed-label.png
 Model=@models/nitnendo-ds-card/nintendo-ds-card.glb
@@ -15,8 +19,6 @@ Model=@models/nitnendo-ds-card/nintendo-ds-card.glb
 [Seashore]
 Type = Clam-Game
 Id = dungeon-seed
-Version = 0.1
-Author = Iris Hormoviti
 Description = A cute little dungeon crawler for the Nintendo DS.
 Size = 1 MB
 Downloads = N/A

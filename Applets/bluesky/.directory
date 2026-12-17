@@ -1,14 +1,13 @@
 [Desktop Entry]
 Type=Application
 Name=Bluesky
-Comment=Bluesky social client
 Icon=./bluesky.svg
 Exec=./clam-bluesky
 LaunchAnimation=applet
 
 [App]
 Version=0.1.0
-Author=ClamOS
+Author=Iris Hormoviti
 
 [Execution]
 AppletHost=false
@@ -17,9 +16,7 @@ ExecutionWrapper=/usr/bin/clam-applet
 [Seashore]
 Type = Clam-Applet
 Id = bluesky
-Version = 0.1.0
-Author = ClamOS
-Description = Bluesky social client for ClamOS.
+Description = A bsky.app client applet for ClamOS.
 Size = 15 MB
 Downloads = N/A
 SourceUrl = https://github.com/IrisHormoviti/clam-bsky/releases/latest/download/Bluesky.tar.gz
