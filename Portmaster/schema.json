@@ -13,7 +13,7 @@
 				"properties": {
 					"title": { "type": "string" },
 					"store_url": { "type": ["string", "null"] },
-					"source": { "enum": ["steam", "itch", "gog", null] },
+					"source": { "type": ["string", "null"] },
 					"steam_appid": { "type": "string" },
 					"icon": { "$ref": "#/$defs/assets" },
 					"hero": { "$ref": "#/$defs/assets" },

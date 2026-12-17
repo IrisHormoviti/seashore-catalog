@@ -32,6 +32,8 @@ STEAM_STORE = "https://store.steampowered.com/app/{}/"
 STEAM_CDN = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{}"
 STEAM_COMMUNITY_ICON = "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/{}/{}.ico"
 STEAM_COMMUNITY_JPG = "https://shared.fastly.steamstatic.com/community_assets/images/apps/{}/{}.jpg"
+PORT_ART_RAW = "https://raw.githubusercontent.com/PortsMaster/PortMaster-New/main/ports/{}/{}"
+PORT_ART_FILES = ("cover.png", "cover.jpg", "screenshot.png", "screenshot.jpg")
 
 
 def log(msg):
@@ -180,6 +182,11 @@ def guess_format(url):
 	return None
 
 
+def build_asset(url, source, probe):
+	w, h, fmt = probe
+	return {"url": url, "source": source, "format": fmt, "width": w, "height": h}
+
+
 def make_asset(url, source, kind, strict=True):
 	url = (url or "").strip()
 	if not url:
@@ -198,7 +205,7 @@ def make_asset(url, source, kind, strict=True):
 	if kind == "icon" and w != h:
 		log(f"  {kind} is not square ({w}x{h}): {url}")
 		return None
-	return {"url": url, "source": source, "format": fmt, "width": w, "height": h}
+	return build_asset(url, source, probe)
 
 
 def normalize_url(url):
@@ -347,6 +354,98 @@ def parse_html_assets(page):
 		for src in re.findall(r'<img\b[^>]*class="screenshot"[^>]*src="([^"]+)"', page, flags=re.I):
 			screenshots.append(html.unescape(src))
 	return og_image, icons, screenshots
+
+
+def normalize_title(value):
+	value = html.unescape(str(value or "")).lower()
+	return re.sub(r"[^a-z0-9]+", " ", value).strip()
+
+
+def parse_itch_search_results(page):
+	results = []
+	for tag, text in re.findall(r"<a\b([^>]*)>(.*?)</a>", page, flags=re.I | re.S):
+		attrs = {
+			k.lower(): html.unescape(v)
+			for k, v in re.findall(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*"([^"]*)"', tag)
+		}
+		classes = attrs.get("class", "").split()
+		href = attrs.get("href")
+		if not href or "title" not in classes or "game_link" not in classes:
+			continue
+		title = re.sub(r"<[^>]+>", "", text)
+		title = html.unescape(title).strip()
+		if title:
+			results.append((urllib.parse.urljoin("https://itch.io/", href), title))
+	return results
+
+
+def resolve_itch_search(title):
+	target = normalize_title(title)
+	if not target:
+		return None
+	try:
+		page = fetch_html("https://itch.io/search?q=" + urllib.parse.quote(title))
+	except Exception:
+		return None
+	for url, name in parse_itch_search_results(page):
+		if normalize_title(name) != target:
+			continue
+		try:
+			return resolve_itch(url)
+		except Exception:
+			continue
+	return None
+
+
+def portmaster_art_assets(port_id):
+	icon = []
+	hero = []
+	stem = re.sub(r"\.zip$", "", port_id, flags=re.I)
+	for name in PORT_ART_FILES:
+		url = PORT_ART_RAW.format(urllib.parse.quote(stem), name)
+		probe = probe_image(url)
+		if not probe:
+			continue
+		asset = build_asset(url, "portmaster", probe)
+		if not hero:
+			hero.append(asset)
+		if not icon and probe[0] == probe[1]:
+			icon.append(asset)
+		if icon and hero:
+			break
+	return icon, hero
+
+
+def resolve_fallback(port_id, title):
+	icon = []
+	hero = []
+	logo = []
+	store_url = None
+	source = None
+	itch = resolve_itch_search(title)
+	if itch and (itch.get("icon") or itch.get("hero")):
+		store_url = itch.get("store_url")
+		source = "itch"
+		icon.extend(itch.get("icon", []))
+		hero.extend(itch.get("hero", []))
+		logo.extend(itch.get("logo", []))
+	if not icon or not hero:
+		portmaster_icon, portmaster_hero = portmaster_art_assets(port_id)
+		if not icon:
+			icon.extend(portmaster_icon)
+		if not hero:
+			hero.extend(portmaster_hero)
+		if source is None and (icon or hero):
+			source = "portmaster"
+	if not icon and not hero:
+		return None
+	return {
+		"store_url": store_url,
+		"source": source,
+		"icon": icon,
+		"hero": hero,
+		"logo": logo,
+	}
 
 
 def resolve_itch(store_url):
@@ -560,6 +659,7 @@ def main():
 
 	def resolve_one(pid):
 		record = ports[pid]
+		title = port_title(pid, record)
 		store_url, source = extract_store_url(record.get("attr") or {})
 		appid = None
 		if source == "steam":
@@ -567,13 +667,48 @@ def main():
 			appid = match.group(1) if match else None
 		if source and store_url:
 			store_url = normalize_url(store_url)
-		if source not in ("steam", "itch", "gog") or not store_url:
-			return pid, {"store_url": None, "source": None, "icon": [], "hero": [], "logo": []}, None
 		cached = cache.get(pid)
+		if source not in ("steam", "itch", "gog") or not store_url:
+			if (
+				cached
+				and not cached.get("error")
+				and not args.refresh
+				and cached.get("fallback")
+				and cached.get("title") == title
+			):
+				result = {
+					"store_url": cached.get("store_url"),
+					"source": cached.get("source"),
+					"icon": cached.get("icon", []),
+					"hero": cached.get("hero", []),
+					"logo": cached.get("logo", []),
+				}
+				return pid, result, None
+			try:
+				fallback = resolve_fallback(pid, title)
+			except Exception as exc:
+				log(f"{pid}: fallback resolution failed: {exc}")
+				fallback = None
+			if fallback is None:
+				failure = {
+					"store_url": None,
+					"source": None,
+					"icon": [],
+					"hero": [],
+					"logo": [],
+					"fallback": True,
+					"title": title,
+					"error": True,
+				}
+				return pid, failure, failure
+			fallback["fallback"] = True
+			fallback["title"] = title
+			return pid, fallback, fallback
 		if (
 			cached
 			and not cached.get("error")
 			and not args.refresh
+			and not cached.get("fallback")
 			and cached.get("store_url") == store_url
 			and cached.get("source") == source
 		):
