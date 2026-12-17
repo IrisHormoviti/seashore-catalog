@@ -31284,7 +31284,15 @@
 			"title": "Slay the Spire"
 		},
 		"slime3k.zip": {
-			"hero": [],
+			"hero": [
+				{
+					"format": "png",
+					"height": 576,
+					"source": "itch",
+					"url": "https://img.itch.zone/aW1hZ2UvMzAxNDE4MS8xODAzMjI0Ni5wbmc=/original/vis%2FTi.png",
+					"width": 640
+				}
+			],
 			"icon": [
 				{
 					"format": "png",
@@ -35652,7 +35660,15 @@
 			"title": "Insert Three Coins"
 		},
 		"thunderpunch.zip": {
-			"hero": [],
+			"hero": [
+				{
+					"format": "png",
+					"height": 325,
+					"source": "itch",
+					"url": "https://img.itch.zone/aW1hZ2UvMzI5MDY1MC8xOTY3NTgyMS5wbmc=/347x500/7Q5p2b.png",
+					"width": 347
+				}
+			],
 			"icon": [
 				{
 					"format": "png",
