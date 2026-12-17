@@ -2074,7 +2074,15 @@
 			"title": "Belle Boomerang"
 		},
 		"benwas.zip": {
-			"hero": [],
+			"hero": [
+				{
+					"format": "png",
+					"height": 195,
+					"source": "itch",
+					"url": "https://img.itch.zone/aW1hZ2UvNjc2NDQ5LzQwODAyMzEucG5n/347x500/bOKLPu.png",
+					"width": 347
+				}
+			],
 			"icon": [
 				{
 					"format": "png",
@@ -8322,7 +8330,15 @@
 			"title": "D\u00fcM 2 Heck on Earf"
 		},
 		"dumbasssmartass.zip": {
-			"hero": [],
+			"hero": [
+				{
+					"format": "png",
+					"height": 1080,
+					"source": "itch",
+					"url": "https://img.itch.zone/aW1hZ2UvMjk5MDM1Ny8xNzg5Nzk0NS5wbmc=/original/H8NaYT.png",
+					"width": 1920
+				}
+			],
 			"icon": [
 				{
 					"format": "png",
@@ -24844,7 +24860,15 @@
 			"title": "SokoFrog"
 		},
 		"sokoplan.zip": {
-			"hero": [],
+			"hero": [
+				{
+					"format": "png",
+					"height": 173,
+					"source": "itch",
+					"url": "https://img.itch.zone/aW1hZ2UvMzQxODIzNi8yMDM5ODY3Ni5wbmc=/347x500/kFEXeb.png",
+					"width": 347
+				}
+			],
 			"icon": [
 				{
 					"format": "png",
@@ -27828,7 +27852,15 @@
 			"title": "The Saloon"
 		},
 		"thesphinxoftime.zip": {
-			"hero": [],
+			"hero": [
+				{
+					"format": "png",
+					"height": 1200,
+					"source": "itch",
+					"url": "https://img.itch.zone/aW1hZ2UvMzA3ODAyMi8xODQxMDI1Mi5wbmc=/original/lEQWCt.png",
+					"width": 2136
+				}
+			],
 			"icon": [
 				{
 					"format": "png",
