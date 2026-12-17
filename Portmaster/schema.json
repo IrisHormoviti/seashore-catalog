@@ -1,0 +1,41 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SeaShore PortMaster art index",
+	"type": "object",
+	"required": ["schema", "games"],
+	"properties": {
+		"schema": { "const": 1 },
+		"games": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"required": ["title", "store_url", "source", "icon", "hero", "logo"],
+				"properties": {
+					"title": { "type": "string" },
+					"store_url": { "type": ["string", "null"] },
+					"source": { "enum": ["steam", "itch", "gog", null] },
+					"steam_appid": { "type": "string" },
+					"icon": { "$ref": "#/$defs/assets" },
+					"hero": { "$ref": "#/$defs/assets" },
+					"logo": { "$ref": "#/$defs/assets" }
+				}
+			}
+		}
+	},
+	"$defs": {
+		"assets": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": ["url", "source"],
+				"properties": {
+					"url": { "type": "string" },
+					"source": { "type": "string" },
+					"format": { "type": "string" },
+					"width": { "type": "integer" },
+					"height": { "type": "integer" }
+				}
+			}
+		}
+	}
+}
