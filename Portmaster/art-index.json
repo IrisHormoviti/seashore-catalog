@@ -6689,6 +6689,22 @@
 			"store_url": "https://andrewph.itch.io/classicube",
 			"title": "ClassiCube"
 		},
+		"clayman.zip": {
+			"hero": [
+				{
+					"format": "png",
+					"height": 480,
+					"source": "portmaster",
+					"url": "https://raw.githubusercontent.com/PortsMaster/PortMaster-New/main/ports/clayman/cover.png",
+					"width": 640
+				}
+			],
+			"icon": [],
+			"logo": [],
+			"source": "portmaster",
+			"store_url": null,
+			"title": "The Clayman From Another Dimension Ate My Neighbors"
+		},
 		"cleavingcaliber.zip": {
 			"hero": [
 				{
@@ -8288,6 +8304,38 @@
 			"steam_appid": "2310",
 			"store_url": "https://store.steampowered.com/app/2310/Quake",
 			"title": "DarkPlaces"
+		},
+		"darkreign.zip": {
+			"hero": [
+				{
+					"format": "jpg",
+					"height": 670,
+					"source": "gog",
+					"url": "https://images-3.gog-statics.com/7fb0087e6e25c54f6efb21f988e46275196cbe962bd725ac3c829a5dec2de669.jpg",
+					"width": 2560
+				}
+			],
+			"icon": [
+				{
+					"format": "png",
+					"height": 128,
+					"source": "gog",
+					"url": "https://images-3.gog-statics.com/e317aae4bd14778574af9e834e9639b9d679ea614420f5396703159db7a6e4e9.png",
+					"width": 128
+				}
+			],
+			"logo": [
+				{
+					"format": "png",
+					"height": 740,
+					"source": "gog",
+					"url": "https://images.gog-statics.com/f11b4c07d9f4f5c51891df7c0b87a3b19b7fac249de495513af1a60b99e08f66.png",
+					"width": 1600
+				}
+			],
+			"source": "gog",
+			"store_url": "https://www.gog.com/en/game/dark_reign_expansion",
+			"title": "Dark Reign"
 		},
 		"darksheep.zip": {
 			"hero": [],
@@ -11264,6 +11312,22 @@
 			"source": "itch",
 			"store_url": "https://randomnovice.itch.io/endless-dungeon",
 			"title": "Endless Dungeon"
+		},
+		"endlesssky.zip": {
+			"hero": [
+				{
+					"format": "png",
+					"height": 480,
+					"source": "portmaster",
+					"url": "https://raw.githubusercontent.com/PortsMaster/PortMaster-New/main/ports/endlesssky/cover.png",
+					"width": 640
+				}
+			],
+			"icon": [],
+			"logo": [],
+			"source": "portmaster",
+			"store_url": null,
+			"title": "Endless Sky"
 		},
 		"endsoftheearth2.zip": {
 			"hero": [
@@ -15161,6 +15225,30 @@
 			"store_url": "https://pixel-boy.itch.io/guardian-sphere",
 			"title": "Guardian Sphere"
 		},
+		"guessword.zip": {
+			"hero": [
+				{
+					"format": "png",
+					"height": 613,
+					"source": "itch",
+					"url": "https://img.itch.zone/aW1nLzIzMjMxMDYwLnBuZw==/original/PpNMA%2F.png",
+					"width": 1348
+				}
+			],
+			"icon": [
+				{
+					"format": "png",
+					"height": 32,
+					"source": "itch",
+					"url": "https://img.itch.zone/aW1nLzIzMjMxMDYwLnBuZw==/32x32%23/%2BlYZDO.png",
+					"width": 32
+				}
+			],
+			"logo": [],
+			"source": "itch",
+			"store_url": "https://gabrielrssantos.itch.io/guess-word",
+			"title": "Guess Word"
+		},
 		"gumchugirl.zip": {
 			"hero": [
 				{
@@ -16784,6 +16872,46 @@
 			"source": "portmaster",
 			"store_url": null,
 			"title": "Heart Of The Alien Redux"
+		},
+		"hotlinemiami.zip": {
+			"hero": [
+				{
+					"format": "jpg",
+					"height": 620,
+					"source": "steam",
+					"url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219150/library_hero.jpg",
+					"width": 1920
+				}
+			],
+			"icon": [
+				{
+					"format": "ico",
+					"height": 48,
+					"source": "steam",
+					"url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/219150/7da9736826af2460e353f4196b67f23cd0cd685b.ico",
+					"width": 48
+				},
+				{
+					"format": "jpg",
+					"height": 32,
+					"source": "steam",
+					"url": "https://shared.fastly.steamstatic.com/community_assets/images/apps/219150/493c0a3e823c60c14f91204526f26cc064ed7c84.jpg",
+					"width": 32
+				}
+			],
+			"logo": [
+				{
+					"format": "png",
+					"height": 360,
+					"source": "steam",
+					"url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219150/logo.png",
+					"width": 640
+				}
+			],
+			"source": "steam",
+			"steam_appid": "219150",
+			"store_url": "https://store.steampowered.com/app/219150/Hotline_Miami",
+			"title": "Hotline Miami"
 		},
 		"hotlinesanzu.zip": {
 			"hero": [
@@ -22242,6 +22370,38 @@
 			"store_url": "https://store.steampowered.com/app/2602230/MotionRec",
 			"title": "MotionRec"
 		},
+		"motoracer.zip": {
+			"hero": [
+				{
+					"format": "jpg",
+					"height": 670,
+					"source": "gog",
+					"url": "https://images-2.gog-statics.com/71e7ee491640aad8b68a9a6d6e7a3197e0f40d6634f02892855b55a4b5039007.jpg",
+					"width": 2560
+				}
+			],
+			"icon": [
+				{
+					"format": "png",
+					"height": 128,
+					"source": "gog",
+					"url": "https://images-4.gog-statics.com/4d5c61c37e62901b2a16927e2ef55883f79b3ab25c043c124927e735b8250db7.png",
+					"width": 128
+				}
+			],
+			"logo": [
+				{
+					"format": "png",
+					"height": 740,
+					"source": "gog",
+					"url": "https://images.gog-statics.com/d54a3f4ac6e00d3ded8c0f67f978109286e1377d4273042fb0f553fca23b43e2.png",
+					"width": 1600
+				}
+			],
+			"source": "gog",
+			"store_url": "https://www.gog.com/en/game/moto_racer",
+			"title": "Moto Racer"
+		},
 		"moviemaster.zip": {
 			"hero": [
 				{
@@ -24921,6 +25081,22 @@
 			"steam_appid": "2510680",
 			"store_url": "https://store.steampowered.com/app/2510680/Orcish_Skies",
 			"title": "Orcish Skies"
+		},
+		"oregontrail.zip": {
+			"hero": [
+				{
+					"format": "png",
+					"height": 480,
+					"source": "portmaster",
+					"url": "https://raw.githubusercontent.com/PortsMaster/PortMaster-New/main/ports/oregontrail/cover.png",
+					"width": 640
+				}
+			],
+			"icon": [],
+			"logo": [],
+			"source": "portmaster",
+			"store_url": null,
+			"title": "The Oregon Trail (Apple II)"
 		},
 		"orthodon.zip": {
 			"hero": [
@@ -27809,6 +27985,46 @@
 			"steam_appid": "1464550",
 			"store_url": "https://store.steampowered.com/app/1464550/RagingBlasters",
 			"title": "RagingBlasters"
+		},
+		"raiderkid.zip": {
+			"hero": [
+				{
+					"format": "jpg",
+					"height": 620,
+					"source": "steam",
+					"url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1085040/library_hero.jpg",
+					"width": 1920
+				}
+			],
+			"icon": [
+				{
+					"format": "ico",
+					"height": 32,
+					"source": "steam",
+					"url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1085040/caa6bc6b744125d75ac9c1de5b81a5ded1cecf9f.ico",
+					"width": 32
+				},
+				{
+					"format": "jpg",
+					"height": 32,
+					"source": "steam",
+					"url": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1085040/aba90f9aacc6f582956a2387c9315a34d6501525.jpg",
+					"width": 32
+				}
+			],
+			"logo": [
+				{
+					"format": "png",
+					"height": 360,
+					"source": "steam",
+					"url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1085040/logo.png",
+					"width": 640
+				}
+			],
+			"source": "steam",
+			"steam_appid": "1085040",
+			"store_url": "https://store.steampowered.com/app/1085040",
+			"title": "Raider Kid and the Ruby Chest"
 		},
 		"railroadrampage.zip": {
 			"hero": [
